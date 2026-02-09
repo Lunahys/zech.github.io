@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniCampus Fisiología Vegetal - UNAB</title>
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --secondary: #2e7d32;
+            --accent: #ff9800;
+            --light: #f5f5f5;
+            --dark: #0a3d19;
+            --success: #43a047;
+            --error: #e53935;
+            --warning: #fb8c00;
+            --info: #1e88e5;
+            --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+            --sidebar-width: 280px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+        }
+        
+        .header-bar {
+            background: var(--dark);
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-bar h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .header-bar p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        #sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 25px 15px;
+            height: calc(100vh - 80px);
+            position: sticky;
+            top: 20px;
+            overflow-y: auto;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        #sidebar:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .logo h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .logo-sub {
+            color: var(--dark);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .nav-section {
+            margin-bottom: 25px;
+        }
+        
+        .nav-title {
+            font-weight: 700;
+            color: var(--dark);
+            padding: 10px 15px;
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 6px;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #444;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--secondary);
+            color: white;
+            transform: translateX(3px);
+        }
+        
+        .nav-links a i {
+            width: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .unit-badge {
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+        
+        #main-content {
+            flex: 1;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            margin-left: 20px;
+            transition: var(--transition);
+        }
+        
+        .module-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .module-title {
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .module-subtitle {
+            color: var(--dark);
+            font-size: 1.3rem;
+            max-width: 850px;
+            margin: 10px auto 0;
+            font-weight: 500;
+        }
+        
+        .learning-objectives {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .learning-objectives h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .learning-objectives ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        
+        .learning-objectives li {
+            margin-bottom: 5px;
+        }
+        
+        .content-section {
+            margin-bottom: 35px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #fafafa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 1.7rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .summary-box::before {
+            content: "💡";
+            position: absolute;
+            left: -15px;
+            top: -5px;
+            font-size: 2rem;
+            background: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid var(--info);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .example-box::before {
+            content: "🔬";
+            position: absolute;
+            left: -15px;
+            top: -5px;
+            font-size: 2rem;
+            background: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .lab-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .lab-box::before {
+            content: "🧪";
+            position: absolute;
+            left: -15px;
+            top: -5px;
+            font-size: 2rem;
+            background: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .visual-resource {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .diagram-placeholder {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            width: 100%;
+            height: 220px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+        
+        .diagram-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15) 0%, transparent 20%);
+        }
+        
+        .test-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            margin: 30px 0;
+            border-top: 3px solid var(--primary);
+        }
+        
+        .test-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            margin-bottom: 12px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .options {
+            margin-top: 10px;
+        }
+        
+        .option {
+            display: block;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option:hover {
+            background: #e8f5e9;
+            transform: translateX(3px);
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background: #f1f8e9;
+            position: relative;
+        }
+        
+        .option.selected::before {
+            content: "✓";
+            position: absolute;
+            left: 8px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .option.correct {
+            background: #e8f5e9;
+            border-color: var(--success);
+            position: relative;
+        }
+        
+        .option.correct::before {
+            content: "✓";
+            position: absolute;
+            left: 8px;
+            font-weight: bold;
+            color: var(--success);
+        }
+        
+        .option.incorrect {
+            background: #ffebee;
+            border-color: var(--error);
+            position: relative;
+        }
+        
+        .option.incorrect::before {
+            content: "✗";
+            position: absolute;
+            left: 8px;
+            font-weight: bold;
+            color: var(--error);
+        }
+        
+        .feedback {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+        
+        .feedback.correct {
+            background: #e8f5e9;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .feedback.incorrect {
+            background: #ffebee;
+            color: var(--error);
+            border-left: 4px solid var(--error);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            font-size: 1.05rem;
+        }
+        
+        .btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #f57c00;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            padding: 14px 32px;
+            font-size: 1.15rem;
+            margin-top: 20px;
+        }
+        
+        .progress-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            margin: 25px 0;
+            border-top: 3px solid var(--secondary);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .progress-bar {
+            height: 28px;
+            background: var(--light);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 8px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: 14px;
+            width: 0%;
+            transition: width 0.8s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .badges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .badge {
+            background: white;
+            border: 2px solid var(--light);
+            border-radius: 16px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: help;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .badge.unlocked {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .badge-icon {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .badge.unlocked .badge-icon {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        
+        .badge-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--dark);
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .badge-desc {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .badge.unlocked .badge-desc {
+            display: block;
+            color: var(--primary);
+        }
+        
+        .evaluation-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .evaluation-section h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .eval-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        
+        .eval-percentage {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 5px 0;
+        }
+        
+        .eval-label {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .skills-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background: var(--secondary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .attendance-warning {
+            background: #ffebee;
+            border-left: 4px solid var(--error);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 1100px) {
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            #sidebar {
+                width: 100%;
+                height: auto;
+                margin-bottom: 20px;
+                position: relative;
+                top: 0;
+                max-height: 400px;
+                overflow-y: auto;
+            }
+            
+            #main-content {
+                margin-left: 0;
+            }
+            
+            .badges-container {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .module-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-bar h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header-bar p {
+                font-size: 0.85rem;
+            }
+            
+            #sidebar {
+                max-height: 300px;
+            }
+            
+            .nav-links a span {
+                display: none;
+            }
+            
+            .nav-links a::after {
+                content: attr(data-text);
+                display: block;
+                margin-top: 4px;
+                font-size: 0.75rem;
+            }
+            
+            .module-title {
+                font-size: 1.8rem;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .module-subtitle {
+                font-size: 1.15rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .evaluation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-bar">
+        <h1>🌱 MiniCampus Fisiología Vegetal - BIOL270</h1>
+        <p>Departamento de Ciencias Biológicas | Universidad Técnica de Manabí</p>
+    </div>
+    
+    <div class="container">
+        <div id="sidebar">
+            <div class="logo">
+                <h2>UNAB Fisiología Vegetal</h2>
+                <div class="logo-sub">Carrera: Biología | Quinto Semestre</div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">
+                    <span>📚 Unidades de Aprendizaje</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="active" data-module="1"><span>💧</span> Unidad I: Relaciones Hídricas <span class="unit-badge">Obligatorio</span></a></li>
+                    <li><a href="#" data-module="2"><span>🔬</span> Unidad II: Nutrición Mineral <span class="unit-badge">Obligatorio</span></a></li>
+                    <li><a href="#" data-module="3"><span>☀️</span> Unidad III: Fotosíntesis <span class="unit-badge">Obligatorio</span></a></li>
+                    <li><a href="#" data-module="4"><span>🍃</span> Unidad IV: Respiración <span class="unit-badge">Obligatorio</span></a></li>
+                    <li><a href="#" data-module="5"><span>🌸</span> Unidad V: Hormonas y Desarrollo <span class="unit-badge">Obligatorio</span></a></li>
+                    <li><a href="#" data-module="6"><span>🧪</span> Unidad VI: Práctica de Laboratorio <span class="unit-badge">100% Asistencia</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">
+                    <span>🎮 Actividades Interactivas</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" data-section="games"><span>🎮</span> Juegos Educativos</a></li>
+                    <li><a href="#" data-section="glossary"><span>📖</span> Glosario Interactivo</a></li>
+                    <li><a href="#" data-section="timeline"><span>⏱️</span> Línea de Tiempo</a></li>
+                    <li><a href="#" data-section="simulator"><span>🔬</span> Simulador de Crecimiento</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">
+                    <span>📊 Progreso y Evaluación</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Progreso del Curso</span>
+                        <span class="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-percent="0">0%</div>
+                    </div>
+                    <div style="margin-top: 15px; font-size: 0.9rem; color: #555;">
+                        <strong>Nota Final:</strong> 70% presentación + 30% examen<br>
+                        <strong>Exención:</strong> ≥5.0 sin notas <4.0<br>
+                        <strong>Aprobación:</strong> Promedio ≥4.0
+                    </div>
+                </div>
+                
+                <div class="badges-container">
+                    <div class="badge" title="Completar Unidad I">
+                        <span class="badge-icon">💧</span>
+                        <div class="badge-title">Experto en Agua</div>
+                        <div class="badge-desc">Relaciones Hídricas</div>
+                    </div>
+                    <div class="badge" title="Completar Unidades I-III">
+                        <span class="badge-icon">🌿</span>
+                        <div class="badge-title">Nutricionista Vegetal</div>
+                        <div class="badge-desc">Nutrición y Fotosíntesis</div>
+                    </div>
+                    <div class="badge" title="100% en todos los tests">
+                        <span class="badge-icon">🏆</span>
+                        <div class="badge-title">Maestro Fisiólogo</div>
+                        <div class="badge-desc">Excelencia Académica</div>
+                    </div>
+                    <div class="badge" title="Completar todas las unidades">
+                        <span class="badge-icon">🌳</span>
+                        <div class="badge-title">Botánico Certificado</div>
+                        <div class="badge-desc">Curso Completado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="main-content">
+            <!-- Module 1: Relaciones Hídricas -->
+            <div id="module-1" class="module-content active">
+                <div class="module-header">
+                    <h2 class="module-title">💧 Unidad I: Relaciones Hídricas</h2>
+                    <p class="module-subtitle">Propiedades físicas y químicas del agua, potencial hídrico y sus componentes, absorción de agua por las raíces y transporte por el xilema y floema</p>
+                </div>
+                
+                <div class="learning-objectives">
+                    <h4>🎯 Objetivos de Aprendizaje</h4>
+                    <ul>
+                        <li>Entender cómo ocurre el transporte de agua y solutos entre los distintos órganos de la planta</li>
+                        <li>Comprender las propiedades del agua que permiten su movimiento en el sistema vascular</li>
+                        <li>Analizar los componentes del potencial hídrico y su influencia en la absorción de agua</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📝 Fundamentos Teóricos</h3>
+                    <div class="summary-box">
+                        <p>El agua es el componente más abundante en las plantas (80-95% de su peso fresco) y su movimiento está regido por el <strong>potencial hídrico (Ψ)</strong>, que representa la energía libre del agua en un sistema. El potencial hídrico total es la suma de:</p>
+                        <ul style="margin-top: 10px; padding-left: 25px;">
+                            <li><strong>Ψs (potencial de solutos):</strong> Siempre negativo, debido a la presencia de solutos disueltos</li>
+                            <li><strong>Ψp (potencial de presión):</strong> Puede ser positivo (presión de turgencia) o negativo (tensión en xilema)</li>
+                            <li><strong>Ψm (potencial matricial):</strong> Importante en semillas y suelos secos</li>
+                            <li><strong>Ψg (potencial gravitacional):</strong> Relevante en árboles altos</li>
+                        </ul>
+                        <p>El agua se mueve desde zonas de mayor potencial hídrico (menos negativo) hacia zonas de menor potencial hídrico (más negativo). La absorción de agua ocurre principalmente en la zona de elongación de las raíces a través de pelos radicales, y su transporte hacia las hojas se realiza por el <strong>xilema</strong> mediante el mecanismo de cohesión-tensión-transpiración.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Aplicaciones Prácticas</h3>
+                    <div class="example-box">
+                        <p><strong>En la agricultura:</strong> El riego deficitario controlado (RDC) aprovecha la respuesta estomática al estrés hídrico para ahorrar agua sin reducir significativamente el rendimiento. En cultivos como el olivo o la vid, se aplica agua por debajo de la capacidad de campo para inducir una ligera tensión hídrica que mejora la eficiencia en el uso del agua.</p>
+                        <p><strong>En la investigación:</strong> La medición del potencial hídrico foliar con cámaras de Scholander permite evaluar el estado hídrico de las plantas en campo y programar riegos precisos. Valores por debajo de -1.5 MPa en cultivos sensibles como el maíz indican estrés hídrico severo que requiere riego inmediato.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📊 Recursos Visuales</h3>
+                    <div class="visual-resource">
+                        <h4>Componentes del Potencial Hídrico</h4>
+                        <div class="diagram-placeholder">
+                            Diagrama: Ψ = Ψs + Ψp + Ψm + Ψg
+                        </div>
+                        <p><strong>Ejemplo numérico:</strong> En una hoja con Ψs = -1.2 MPa, Ψp = +0.3 MPa, Ψm = -0.1 MPa y Ψg = -0.2 MPa, el potencial hídrico total sería Ψ = -1.2 MPa. Este valor más negativo que el del suelo (Ψ = -0.3 MPa) permite el flujo continuo de agua desde el suelo hacia la planta.</p>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Mecanismo de Transporte en Xilema</h4>
+                        <div class="diagram-placeholder">
+                            Diagrama: Cohesión-Tensión-Transpiración
+                        </div>
+                        <p>La transpiración genera tensión (presión negativa) en el xilema, mientras que las fuerzas de cohesión entre moléculas de agua y adhesión a las paredes del xilema permiten el ascenso del agua hasta las hojas, incluso en árboles de más de 100 metros de altura.</p>
+                    </div>
+                </div>
+                
+                <div class="test-container">
+                    <div class="test-header">📝 Autoevaluación - Unidad I</div>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>1. ¿Cuál es el principal mecanismo que permite el ascenso del agua desde las raíces hasta las hojas en plantas altas?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Presión de raíz generada por transporte activo</div>
+                            <div class="option" data-correct="true">b) Mecanismo de cohesión-tensión-transpiración</div>
+                            <div class="option" data-correct="false">c) Difusión facilitada a través de acuaporinas</div>
+                            <div class="option" data-correct="false">d) Ósmosis a través de las membranas celulares</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>2. Si el potencial hídrico del suelo es -0.4 MPa y el de la raíz es -0.7 MPa, ¿en qué dirección se moverá el agua?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Del suelo hacia la raíz</div>
+                            <div class="option" data-correct="true">b) De la raíz hacia el suelo</div>
+                            <div class="option" data-correct="false">c) No habrá movimiento neto de agua</div>
+                            <div class="option" data-correct="false">d) Depende de la temperatura ambiente</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>3. ¿Cuál componente del potencial hídrico es siempre negativo o cero en las células vegetales?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="true">a) Potencial de solutos (Ψs)</div>
+                            <div class="option" data-correct="false">b) Potencial de presión (Ψp)</div>
+                            <div class="option" data-correct="false">c) Potencial matricial (Ψm)</div>
+                            <div class="option" data-correct="false">d) Potencial gravitacional (Ψg)</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <button class="btn btn-success check-answers">
+                        <span>Verificar Respuestas</span>
+                    </button>
+                    <div class="test-result" style="margin-top: 15px; font-weight: 600; font-size: 1.1rem;"></div>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>📊 Sistema de Evaluación - Unidad I</h3>
+                    <div class="evaluation-grid">
+                        <div class="eval-item">
+                            <div class="eval-percentage">25%</div>
+                            <div class="eval-label">Prueba Objetiva</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">15%</div>
+                            <div class="eval-label">Informe de Laboratorio</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">10%</div>
+                            <div class="eval-label">Participación y Casos</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-tag">Comunicación Oral y Escrita</div>
+                        <div class="skill-tag">Pensamiento Analítico y Crítico</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Module 2: Nutrición Mineral -->
+            <div id="module-2" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">🔬 Unidad II: Nutrición Mineral</h2>
+                    <p class="module-subtitle">Esencialidad, movilidad y función de los nutrientes minerales, mecanismos de absorción y transporte, metabolismo del nitrógeno, asociaciones simbióticas</p>
+                </div>
+                
+                <div class="learning-objectives">
+                    <h4>🎯 Objetivos de Aprendizaje</h4>
+                    <ul>
+                        <li>Entender los procesos de absorción, transporte y asimilación de nutrientes minerales en moléculas orgánicas</li>
+                        <li>Identificar los nutrientes esenciales y sus funciones específicas en las plantas</li>
+                        <li>Comprender el metabolismo del nitrógeno y las asociaciones simbióticas relacionadas con la nutrición mineral</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📝 Fundamentos Teóricos</h3>
+                    <div class="summary-box">
+                        <p>Los nutrientes minerales se clasifican en <strong>macronutrientes</strong> (N, P, K, Ca, Mg, S) y <strong>micronutrientes</strong> (Fe, Mn, Zn, Cu, B, Mo, Cl, Ni). Para ser considerado esencial, un elemento debe cumplir tres criterios: 1) ser indispensable para completar el ciclo de vida, 2) no poder ser reemplazado por otro elemento, y 3) participar directamente en la nutrición de la planta.</p>
+                        <p>La absorción de nutrientes ocurre principalmente en la zona de elongación radicular mediante dos vías: <strong>apoplástica</strong> (a través de espacios intercelulares) y <strong>simpplástica</strong> (a través del citosol y plasmodesmos). El transporte hacia los tejidos diana se realiza por el xilema (nutrientes móviles) o floema (nutrientes inmóviles).</p>
+                        <p>El <strong>metabolismo del nitrógeno</strong> incluye la reducción del nitrato (NO₃⁻) a nitrito (NO₂⁻) y luego a amonio (NH₄⁺), que se incorpora a aminoácidos mediante la glutamina sintetasa. Las <strong>asociaciones simbióticas</strong> como las micorrizas arbusculares aumentan la superficie de absorción de fósforo y agua, mientras que las bacterias del género <em>Rhizobium</em> fijan nitrógeno atmosférico en leguminosas.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Aplicaciones Prácticas</h3>
+                    <div class="example-box">
+                        <p><strong>En la agricultura:</strong> La aplicación de biofertilizantes con <em>Azospirillum</em> en cultivos de maíz puede reducir el uso de fertilizantes nitrogenados en un 30%, al tiempo que mejora la arquitectura radical y la tolerancia al estrés hídrico. Estas bacterias promueven el crecimiento mediante la producción de fitohormonas y la solubilización de fósforo.</p>
+                        <p><strong>En la investigación:</strong> El análisis de síntomas de deficiencia permite diagnosticar problemas nutricionales. Por ejemplo, la clorosis intervenal en hojas jóvenes indica deficiencia de hierro (Fe), mientras que la necrosis en bordes de hojas maduras sugiere deficiencia de potasio (K). Estos diagnósticos guían la fertilización correctiva.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📊 Recursos Visuales</h3>
+                    <div class="visual-resource">
+                        <h4>Ciclo del Nitrógeno en Plantas</h4>
+                        <div class="diagram-placeholder">
+                            Diagrama: Absorción → Reducción → Asimilación
+                        </div>
+                        <p>El nitrógeno absorbido como NO₃⁻ se reduce a NH₄⁺ en cloroplastos (hojas) o leucoplastos (raíces), y luego se incorpora al esqueleto carbonado del α-cetoglutarato para formar glutamato y glutamina, precursores de todos los aminoácidos.</p>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Simbiosis Micorrízica</h4>
+                        <div class="diagram-placeholder">
+                            Diagrama: Hifa fúngica + Raíz vegetal
+                        </div>
+                        <p>Las micorrizas arbusculares (Glomeromycota) forman estructuras especializadas (arbusculos) dentro de las células radicales que aumentan hasta 100 veces la superficie de absorción de fósforo y agua, a cambio de fotoasimilados de la planta.</p>
+                    </div>
+                </div>
+                
+                <div class="test-container">
+                    <div class="test-header">📝 Autoevaluación - Unidad II</div>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>1. ¿Cuál de los siguientes elementos es un micronutriente esencial para las plantas?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Calcio (Ca)</div>
+                            <div class="option" data-correct="false">b) Potasio (K)</div>
+                            <div class="option" data-correct="true">c) Hierro (Fe)</div>
+                            <div class="option" data-correct="false">d) Magnesio (Mg)</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>2. ¿Qué proceso convierte el nitrógeno atmosférico (N₂) en amonio (NH₄⁺) en la simbiosis Rhizobium-leguminosa?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Nitrificación</div>
+                            <div class="option" data-correct="false">b) Desnitrificación</div>
+                            <div class="option" data-correct="true">c) Fijación biológica de nitrógeno</div>
+                            <div class="option" data-correct="false">d) Reducción de nitrato</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>3. ¿Cuál es la principal función del potasio (K) en las plantas?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Componente de la clorofila</div>
+                            <div class="option" data-correct="false">b) Formación de pared celular</div>
+                            <div class="option" data-correct="true">c) Regulación estomática y activación enzimática</div>
+                            <div class="option" data-correct="false">d) Síntesis de proteínas</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <button class="btn btn-success check-answers">
+                        <span>Verificar Respuestas</span>
+                    </button>
+                    <div class="test-result" style="margin-top: 15px; font-weight: 600; font-size: 1.1rem;"></div>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>📊 Sistema de Evaluación - Unidad II</h3>
+                    <div class="evaluation-grid">
+                        <div class="eval-item">
+                            <div class="eval-percentage">25%</div>
+                            <div class="eval-label">Prueba Objetiva</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">15%</div>
+                            <div class="eval-label">Informe de Laboratorio</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">10%</div>
+                            <div class="eval-label">Análisis de Casos</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-tag">Comunicación Oral y Escrita</div>
+                        <div class="skill-tag">Pensamiento Analítico y Crítico</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Module 3: Fotosíntesis -->
+            <div id="module-3" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">☀️ Unidad III: Fotosíntesis</h2>
+                    <p class="module-subtitle">Luz, pigmentos, mecanismos de absorción de energía lumínica, cloroplastos, reacciones fotoquímicas, metabolismo de carbono en plantas C3, C4 y CAM, factores que afectan la fotosíntesis</p>
+                </div>
+                
+                <div class="learning-objectives">
+                    <h4>🎯 Objetivos de Aprendizaje</h4>
+                    <ul>
+                        <li>Entender el proceso de asimilación de carbono por las plantas, desde la absorción de energía lumínica hasta la síntesis de azúcares</li>
+                        <li>Comparar los mecanismos fotosintéticos de plantas C3, C4 y CAM</li>
+                        <li>Analizar cómo factores ambientales afectan el proceso fotosintético</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📝 Fundamentos Teóricos</h3>
+                    <div class="summary-box">
+                        <p>La fotosíntesis ocurre en dos fases: <strong>reacciones luminosas</strong> (en tilacoides) y <strong>ciclo de Calvin</strong> (en estroma). En las reacciones luminosas, los pigmentos (clorofilas a y b, carotenoides) absorben fotones y transfieren energía a los centros de reacción de los fotosistemas II y I, generando ATP y NADPH mediante el transporte de electrones y fotofosforilación.</p>
+                        <p>En el ciclo de Calvin, el CO₂ se fija al ribulosa-1,5-bisfosfato (RuBP) mediante la enzima RuBisCO, formando dos moléculas de 3-fosfoglicerato que se reducen a gliceraldehído-3-fosfato (G3P) usando ATP y NADPH. Parte del G3P regenera RuBP y otra parte se usa para sintetizar glucosa.</p>
+                        <p>Las plantas <strong>C4</strong> (maíz, caña de azúcar) separan espacialmente la fijación inicial de CO₂ (en células del mesófilo) y el ciclo de Calvin (en células de la vaina), minimizando la fotorrespiración. Las plantas <strong>CAM</strong> (piña, cactus) separan temporalmente estos procesos, abriendo estomas de noche para fijar CO₂ como ácido málico y cerrándolos de día para usar el CO₂ almacenado.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Aplicaciones Prácticas</h3>
+                    <div class="example-box">
+                        <p><strong>En la agricultura:</strong> El conocimiento de las vías fotosintéticas permite seleccionar cultivos adaptados a condiciones ambientales específicas. En zonas áridas y cálidas, las plantas C4 como el sorgo o el mijo son más eficientes en el uso del agua que las C3 como el trigo o el arroz, ya que mantienen una relación fotosíntesis/transpiración más alta.</p>
+                        <p><strong>En la investigación:</strong> La ingeniería genética busca introducir características C4 en cultivos C3 como el arroz para aumentar su rendimiento en un 50%. Proyectos internacionales como el "C4 Rice Project" están modificando la anatomía foliar y la expresión de enzimas clave para crear arroz con mayor eficiencia fotosintética.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📊 Recursos Visuales</h3>
+                    <div class="visual-resource">
+                        <h4>Comparación de Vías Fotosintéticas</h4>
+                        <div class="diagram-placeholder">
+                            Tabla: C3 vs C4 vs CAM
+                        </div>
+                        <p><strong>C3:</strong> 1 tipo de célula, estomas abiertos de día, alta fotorrespiración en calor.<br><strong>C4:</strong> 2 tipos de células, estomas abiertos de día, baja fotorrespiración.<br><strong>CAM:</strong> 1 tipo de célula, estomas abiertos de noche, muy baja fotorrespiración.</p>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Factores que Limitan la Fotosíntesis</h4>
+                        <div class="diagram-placeholder">
+                            Gráfico: Luz, CO₂, Temperatura
+                        </div>
+                        <p>La tasa fotosintética responde a la ley del mínimo de Liebig: está limitada por el factor más escaso. En condiciones óptimas de luz y temperatura, el CO₂ suele ser el factor limitante en plantas C3, mientras que en plantas C4 la luz es generalmente el factor limitante.</p>
+                    </div>
+                </div>
+                
+                <div class="test-container">
+                    <div class="test-header">📝 Autoevaluación - Unidad III</div>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>1. ¿Cuál es la principal función de la RuBisCO en el ciclo de Calvin?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="true">a) Fijar CO₂ al ribulosa-1,5-bisfosfato (RuBP)</div>
+                            <div class="option" data-correct="false">b) Transportar electrones en la cadena fotosintética</div>
+                            <div class="option" data-correct="false">c) Sintetizar ATP mediante fotofosforilación</div>
+                            <div class="option" data-correct="false">d) Absorber fotones de luz roja</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>2. ¿Qué adaptación caracteriza a las plantas CAM (Crassulacean Acid Metabolism)?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Separación espacial de la fijación de CO₂ y el ciclo de Calvin</div>
+                            <div class="option" data-correct="true">b) Separación temporal de la fijación de CO₂ y el ciclo de Calvin</div>
+                            <div class="option" data-correct="false">c) Ausencia de cloroplastos en células del mesófilo</div>
+                            <div class="option" data-correct="false">d) Uso de oxígeno en lugar de CO₂ como aceptor final de electrones</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>3. ¿Por qué las plantas C4 tienen menor tasa de fotorrespiración que las C3 en condiciones de alta temperatura y luz?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Porque no realizan el ciclo de Calvin</div>
+                            <div class="option" data-correct="false">b) Porque carecen de la enzima RuBisCO</div>
+                            <div class="option" data-correct="true">c) Porque concentran CO₂ en las células de la vaina</div>
+                            <div class="option" data-correct="false">d) Porque realizan fotosíntesis solo de noche</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <button class="btn btn-success check-answers">
+                        <span>Verificar Respuestas</span>
+                    </button>
+                    <div class="test-result" style="margin-top: 15px; font-weight: 600; font-size: 1.1rem;"></div>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>📊 Sistema de Evaluación - Unidad III</h3>
+                    <div class="evaluation-grid">
+                        <div class="eval-item">
+                            <div class="eval-percentage">25%</div>
+                            <div class="eval-label">Prueba Objetiva</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">15%</div>
+                            <div class="eval-label">Informe de Laboratorio</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">10%</div>
+                            <div class="eval-label">Exposición Científica</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-tag">Comunicación Oral y Escrita</div>
+                        <div class="skill-tag">Pensamiento Analítico y Crítico</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Module 4: Respiración -->
+            <div id="module-4" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">🍃 Unidad IV: Respiración</h2>
+                    <p class="module-subtitle">Glucólisis, Ciclo de Krebs, cadena transportadora de electrones y fosforilación oxidativa, factores que afectan la respiración</p>
+                </div>
+                
+                <div class="learning-objectives">
+                    <h4>🎯 Objetivos de Aprendizaje</h4>
+                    <ul>
+                        <li>Entender el proceso de respiración aeróbica en plantas</li>
+                        <li>Identificar las etapas metabólicas de la respiración y su localización celular</li>
+                        <li>Analizar cómo factores abióticos afectan el proceso respiratorio</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📝 Fundamentos Teóricos</h3>
+                    <div class="summary-box">
+                        <p>La respiración aeróbica en plantas ocurre en tres etapas principales: <strong>glucólisis</strong> (citoplasma), <strong>ciclo de Krebs</strong> (matriz mitocondrial) y <strong>cadena transportadora de electrones</strong> (membrana interna mitocondrial). La glucólisis convierte una molécula de glucosa en dos de piruvato, generando 2 ATP y 2 NADH netos.</p>
+                        <p>El piruvato entra a la mitocondria donde se descarboxila a acetil-CoA, que ingresa al ciclo de Krebs produciendo 3 NADH, 1 FADH₂ y 1 ATP (por acetil-CoA). Los equivalentes reducidos (NADH y FADH₂) donan electrones a la cadena respiratoria, creando un gradiente de protones que impulsa la síntesis de ATP mediante la ATP sintasa (fosforilación oxidativa).</p>
+                        <p>La respiración vegetal tiene particularidades como la <strong>respiración de mantenimiento</strong> (energía para procesos celulares básicos) y la <strong>respiración de crecimiento</strong> (energía para síntesis de nuevas estructuras). Además, las plantas poseen una <strong>vía alternativa</strong> de transporte de electrones que no produce ATP pero genera calor y protege contra el estrés oxidativo.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Aplicaciones Prácticas</h3>
+                    <div class="example-box">
+                        <p><strong>En la poscosecha:</strong> El control de la respiración es crucial para la conservación de frutas y hortalizas. En frutas climatéricas como el plátano o el tomate, la respiración aumenta drásticamente durante la maduración. El almacenamiento en atmósferas controladas (bajo O₂ y alto CO₂) reduce la tasa respiratoria y prolonga la vida útil del producto.</p>
+                        <p><strong>En la investigación:</strong> La medición de la tasa respiratoria mediante respirometría permite evaluar el estado metabólico de las plantas bajo estrés. Por ejemplo, plantas sometidas a anegamiento muestran un aumento en la fermentación alcohólica (vía anaeróbica) como mecanismo de supervivencia temporal, lo que se detecta por la producción de etanol.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📊 Recursos Visuales</h3>
+                    <div class="visual-resource">
+                        <h4>Rendimiento Energético de la Respiración</h4>
+                        <div class="diagram-placeholder">
+                            Diagrama: Glucosa → 36 ATP
+                        </div>
+                        <p>Por cada molécula de glucosa completamente oxidada, se producen aproximadamente 36 ATP en plantas: 2 de la glucólisis, 2 del ciclo de Krebs y 32 de la cadena respiratoria. Este rendimiento varía según el sustrato respiratorio y las condiciones ambientales.</p>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Efecto de la Temperatura en la Respiración</h4>
+                        <div class="diagram-placeholder">
+                            Gráfico: Curva de respuesta térmica
+                        </div>
+                        <p>La tasa respiratoria aumenta con la temperatura hasta un óptimo (generalmente 25-35°C para plantas C3), luego declina por desnaturalización enzimática. Este patrón sigue la ley de Q₁₀: por cada aumento de 10°C, la tasa respiratoria se duplica aproximadamente, hasta el punto óptimo.</p>
+                    </div>
+                </div>
+                
+                <div class="test-container">
+                    <div class="test-header">📝 Autoevaluación - Unidad IV</div>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>1. ¿En qué compartimento celular ocurre el ciclo de Krebs en las plantas?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Citoplasma</div>
+                            <div class="option" data-correct="true">b) Matriz mitocondrial</div>
+                            <div class="option" data-correct="false">c) Membrana tilacoidea</div>
+                            <div class="option" data-correct="false">d) Estroma del cloroplasto</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>2. ¿Cuál es la principal diferencia entre la respiración de mantenimiento y la respiración de crecimiento?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) La respiración de mantenimiento ocurre solo de noche</div>
+                            <div class="option" data-correct="true">b) La respiración de mantenimiento está relacionada con el peso de la planta, mientras que la de crecimiento depende de los fotoasimilados disponibles</div>
+                            <div class="option" data-correct="false">c) La respiración de crecimiento no produce ATP</div>
+                            <div class="option" data-correct="false">d) La respiración de mantenimiento ocurre solo en raíces</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>3. ¿Qué proceso alternativo permite a las plantas generar calor sin producir ATP durante el transporte de electrones?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Fermentación láctica</div>
+                            <div class="option" data-correct="false">b) Ciclo de glioxilato</div>
+                            <div class="option" data-correct="true">c) Vía alternativa de la cadena respiratoria</div>
+                            <div class="option" data-correct="false">d) Fotorespiración</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <button class="btn btn-success check-answers">
+                        <span>Verificar Respuestas</span>
+                    </button>
+                    <div class="test-result" style="margin-top: 15px; font-weight: 600; font-size: 1.1rem;"></div>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>📊 Sistema de Evaluación - Unidad IV</h3>
+                    <div class="evaluation-grid">
+                        <div class="eval-item">
+                            <div class="eval-percentage">25%</div>
+                            <div class="eval-label">Prueba Objetiva</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">15%</div>
+                            <div class="eval-label">Informe de Laboratorio</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">10%</div>
+                            <div class="eval-label">Estudio de Casos</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-tag">Comunicación Oral y Escrita</div>
+                        <div class="skill-tag">Pensamiento Analítico y Crítico</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Module 5: Hormonas y Desarrollo -->
+            <div id="module-5" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">🌸 Unidad V: Hormonas Vegetales, Crecimiento y Desarrollo</h2>
+                    <p class="module-subtitle">Conceptos básicos de crecimiento y desarrollo, auxinas, citoquininas, giberelinas, ácido abscísico, etileno, ácido salicílico, ácido jasmónico, fitocromos, floración</p>
+                </div>
+                
+                <div class="learning-objectives">
+                    <h4>🎯 Objetivos de Aprendizaje</h4>
+                    <ul>
+                        <li>Explicar el crecimiento y desarrollo de las plantas en respuesta a estímulos internos, bióticos y abióticos</li>
+                        <li>Identificar las principales fitohormonas y sus funciones fisiológicas</li>
+                        <li>Comprender los mecanismos moleculares que regulan procesos como la floración</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📝 Fundamentos Teóricos</h3>
+                    <div class="summary-box">
+                        <p>El <strong>crecimiento</strong> es el aumento irreversible en tamaño, masa o volumen, mientras que el <strong>desarrollo</strong> es el conjunto de cambios cualitativos que conducen a la formación de estructuras especializadas y la madurez reproductiva. Ambos procesos están regulados por fitohormonas que actúan a bajas concentraciones como mensajeros químicos.</p>
+                        <p>Las <strong>auxinas</strong> (como el IAA) promueven la elongación celular, el fototropismo y geotropismo, y la formación de raíces adventicias. Las <strong>citoquininas</strong> estimulan la división celular, retardan la senescencia y promueven la formación de brotes. Las <strong>giberelinas</strong> rompen la latencia de semillas, promueven la elongación del tallo y la floración en plantas de días largos.</p>
+                        <p>El <strong>ácido abscísico (ABA)</strong> induce el cierre estomático bajo estrés hídrico y promueve la latencia de semillas. El <strong>etileno</strong> regula la maduración de frutos, la senescencia y la respuesta al estrés mecánico. Los <strong>fitocromos</strong> son fotorreceptores que detectan la luz roja y roja lejana, regulando procesos como la germinación y la floración en respuesta al fotoperiodo.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Aplicaciones Prácticas</h3>
+                    <div class="example-box">
+                        <p><strong>En la agricultura:</strong> La aplicación de giberelinas (GA₃) en uva de mesa sin semilla induce el desarrollo de bayas más grandes y uniformes. En piña, el etileno (aplicado como ethephon) sincroniza la floración para una cosecha uniforme. Los inhibidores de la síntesis de etileno como el 1-MCP se usan en poscosecha para retrasar la maduración de frutas climatéricas.</p>
+                        <p><strong>En la investigación:</strong> El estudio de mutantes deficientes en fitohormonas ha revelado sus mecanismos de acción. Por ejemplo, el mutante <em>det2</em> de Arabidopsis, deficiente en brasinoesteroides, presenta enanismo y patrones de desarrollo alterados, lo que permitió identificar la ruta de señalización de estas hormonas en la elongación celular.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📊 Recursos Visuales</h3>
+                    <div class="visual-resource">
+                        <h4>Funciones de las Principales Fitohormonas</h4>
+                        <div class="diagram-placeholder">
+                            Tabla resumen de hormonas y efectos
+                        </div>
+                        <p><strong>Auxinas:</strong> Dominancia apical, formación de raíces.<br><strong>Citoquininas:</strong> División celular, brotación lateral.<br><strong>Giberelinas:</strong> Elongación, germinación.<br><strong>ABA:</strong> Cierre estomático, latencia.<br><strong>Etileno:</strong> Maduración, senescencia.</p>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Mecanismo de Floración</h4>
+                        <div class="diagram-placeholder">
+                            Diagrama: Fotoperiodo → Fitocromo → FT → Floración
+                        </div>
+                        <p>En Arabidopsis, el fitocromo detecta días largos y activa la expresión del gen <em>FT</em> (Flowering Locus T) en las hojas. La proteína FT viaja por el floema al meristemo apical, donde interactúa con el factor de transcripción FD para activar genes florales como <em>AP1</em>, iniciando la transición a la fase reproductiva.</p>
+                    </div>
+                </div>
+                
+                <div class="test-container">
+                    <div class="test-header">📝 Autoevaluación - Unidad V</div>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>1. ¿Cuál fitohormona es principalmente responsable de la elongación celular y el fototropismo?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="true">a) Auxinas</div>
+                            <div class="option" data-correct="false">b) Citoquininas</div>
+                            <div class="option" data-correct="false">c) Giberelinas</div>
+                            <div class="option" data-correct="false">d) Ácido abscísico</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>2. ¿Qué fotorreceptor regula la respuesta de las plantas al fotoperiodo para la floración?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Criptocromo</div>
+                            <div class="option" data-correct="true">b) Fitocromo</div>
+                            <div class="option" data-correct="false">c) Fototropina</div>
+                            <div class="option" data-correct="false">d) UVR8</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>3. ¿Cuál es la principal función del ácido abscísico (ABA) en condiciones de estrés hídrico?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Promover la elongación del tallo</div>
+                            <div class="option" data-correct="false">b) Estimular la división celular</div>
+                            <div class="option" data-correct="true">c) Inducir el cierre estomático</div>
+                            <div class="option" data-correct="false">d) Acelerar la maduración de frutos</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <button class="btn btn-success check-answers">
+                        <span>Verificar Respuestas</span>
+                    </button>
+                    <div class="test-result" style="margin-top: 15px; font-weight: 600; font-size: 1.1rem;"></div>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>📊 Sistema de Evaluación - Unidad V</h3>
+                    <div class="evaluation-grid">
+                        <div class="eval-item">
+                            <div class="eval-percentage">25%</div>
+                            <div class="eval-label">Prueba Objetiva</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">15%</div>
+                            <div class="eval-label">Informe de Laboratorio</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">10%</div>
+                            <div class="eval-label">Debate Científico</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-tag">Comunicación Oral y Escrita</div>
+                        <div class="skill-tag">Pensamiento Analítico y Crítico</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Module 6: Laboratorio -->
+            <div id="module-6" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">🧪 Unidad VI: Fisiología Vegetal Práctica</h2>
+                    <p class="module-subtitle">Determinación del potencial osmótico y potencial hídrico, recuperación de la turgencia, extracción de pigmentos, poder reductor de cloroplastos, efecto de la luz en la síntesis de almidón, efectos del etileno, efecto de la calidad de la luz en la germinación, efecto de la luz y temperatura en la floración</p>
+                </div>
+                
+                <div class="learning-objectives">
+                    <h4>🎯 Objetivos de Aprendizaje</h4>
+                    <ul>
+                        <li>Aplicar los conocimientos teóricos en el laboratorio a partir de observaciones experimentales</li>
+                        <li>Desarrollar habilidades para el diseño experimental y análisis de datos fisiológicos</li>
+                        <li>Interpretar resultados de experimentos relacionados con procesos fisiológicos vegetales</li>
+                    </ul>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Protocolos de Laboratorio</h3>
+                    <div class="lab-box">
+                        <p><strong>1. Determinación del potencial osmótico y potencial hídrico:</strong> Se utilizan cámaras de Scholander para medir el potencial hídrico foliar, y métodos crioscópicos o de equilibrio de vapor para determinar el potencial osmótico. Estos valores permiten calcular el potencial de turgencia (Ψp = Ψ - Ψs).</p>
+                        <p><strong>2. Recuperación de la turgencia en ramas:</strong> Ramas deshidratadas se sumergen en agua destilada y se monitorea la recuperación del potencial hídrico y la turgencia celular mediante cambios en el peso fresco y la apariencia visual.</p>
+                        <p><strong>3. Extracción y análisis de pigmentos de hojas:</strong> Los pigmentos se extraen con acetona al 80% y se separan mediante cromatografía en papel o TLC. La cuantificación se realiza por espectrofotometría a longitudes de onda específicas (clorofila a: 663 nm, clorofila b: 645 nm, carotenoides: 470 nm).</p>
+                        <p><strong>4. Poder reductor de los cloroplastos:</strong> Se mide la reducción del azul de metileno o DCPIP (2,6-diclorofenolindofenol) por cloroplastos aislados bajo iluminación, indicando la actividad fotosintética.</p>
+                        <p><strong>5. Efecto de la luz en la síntesis de almidón:</strong> Hojas de plantas sometidas a diferentes condiciones de luz se someten a la prueba de yodo para detectar la presencia de almidón, evidenciando la relación entre fotosíntesis y almacenamiento de fotoasimilados.</p>
+                        <p><strong>6. Efectos generales del etileno:</strong> Frutos climatéricos se exponen a etileno exógeno y se monitorea la tasa de respiración, producción de etileno endógeno y cambios en la textura y color.</p>
+                        <p><strong>7. Efecto de la calidad de la luz en la germinación de semillas:</strong> Semillas fotoblásticas positivas (lechuga) y negativas (cebolla) se someten a diferentes longitudes de onda (roja, roja lejana) para evaluar su efecto en la germinación.</p>
+                        <p><strong>8. Efecto de la luz y temperatura en la floración:</strong> Plantas de días cortos (margarita) y días largos (espinaca) se cultivan bajo diferentes fotoperiodos y temperaturas para determinar sus requerimientos específicos para la inducción floral.</p>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">📊 Estructura del Informe de Laboratorio</h3>
+                    <div class="visual-resource">
+                        <h4>Formato Requerido</h4>
+                        <div style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                            <strong>1. Introducción:</strong> Marco teórico y objetivos<br>
+                            <strong>2. Materiales y Métodos:</strong> Diseño experimental detallado<br>
+                            <strong>3. Resultados:</strong> Tablas, gráficos y observaciones<br>
+                            <strong>4. Discusión:</strong> Interpretación de resultados, comparación con literatura<br>
+                            <strong>5. Conclusiones:</strong> Respuestas a los objetivos planteados<br>
+                            <strong>6. Bibliografía:</strong> Normas APA 7ma edición
+                        </div>
+                    </div>
+                    
+                    <div class="attendance-warning">
+                        ⚠️ <strong>IMPORTANTE:</strong> La asistencia a las actividades de laboratorio es 100% obligatoria. Solo se permite un máximo de 20% de inasistencias debidamente justificadas. Exceder este porcentaje resulta en reprobación automática del curso sin derecho a examen.
+                    </div>
+                </div>
+                
+                <div class="test-container">
+                    <div class="test-header">📝 Autoevaluación - Unidad VI</div>
+                    <p>Responde las siguientes preguntas para verificar tu comprensión:</p>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>1. ¿Qué técnica se utiliza para separar los pigmentos fotosintéticos extraídos de hojas verdes?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Electroforesis en gel</div>
+                            <div class="option" data-correct="true">b) Cromatografía en papel o TLC</div>
+                            <div class="option" data-correct="false">c) Espectrofotometría UV-Vis</div>
+                            <div class="option" data-correct="false">d) Microscopía electrónica</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>2. ¿Qué prueba se utiliza para detectar la presencia de almidón en hojas después de un período de iluminación?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Prueba de Benedict</div>
+                            <div class="option" data-correct="true">b) Prueba de yodo</div>
+                            <div class="option" data-correct="false">c) Prueba de Biuret</div>
+                            <div class="option" data-correct="false">d) Prueba de Sudan III</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text"><strong>3. ¿Por qué es crucial controlar la calidad de la luz (longitud de onda) al estudiar la germinación de semillas fotoblásticas?</strong></div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Porque la luz azul inhibe siempre la germinación</div>
+                            <div class="option" data-correct="false">b) Porque la luz roja lejana promueve la germinación en todas las especies</div>
+                            <div class="option" data-correct="true">c) Porque los fitocromos detectan específicamente luz roja y roja lejana, regulando la germinación</div>
+                            <div class="option" data-correct="false">d) Porque la luz UV es necesaria para activar las enzimas de germinación</div>
+                        </div>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <button class="btn btn-success check-answers">
+                        <span>Verificar Respuestas</span>
+                    </button>
+                    <div class="test-result" style="margin-top: 15px; font-weight: 600; font-size: 1.1rem;"></div>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>📊 Sistema de Evaluación - Unidad VI</h3>
+                    <div class="evaluation-grid">
+                        <div class="eval-item">
+                            <div class="eval-percentage">40%</div>
+                            <div class="eval-label">Informes de Laboratorio</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">30%</div>
+                            <div class="eval-label">Exposición Artículo Científico</div>
+                        </div>
+                        <div class="eval-item">
+                            <div class="eval-percentage">30%</div>
+                            <div class="eval-label">Participación y Protocolos</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-tag">Comunicación Oral y Escrita</div>
+                        <div class="skill-tag">Pensamiento Analítico y Crítico</div>
+                        <div class="skill-tag">Trabajo en Equipo</div>
+                        <div class="skill-tag">Diseño Experimental</div>
+                    </div>
+                    
+                    <div class="attendance-warning" style="margin-top: 20px; background: #e3f2fd; border-left-color: var(--info);">
+                        📌 <strong>Nota:</strong> La nota de laboratorio es independiente de las pruebas teóricas. Para aprobar el curso, se debe aprobar tanto la parte teórica como la práctica.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Games Section -->
+            <div id="games-section" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">🎮 Juegos Educativos</h2>
+                    <p class="module-subtitle">Pon a prueba tus conocimientos con estos juegos interactivos sobre fisiología vegetal</p>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">🔬 Empareja Hormona con Función</h3>
+                    <p>Arrastra cada fitohormona a su función principal correcta:</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; max-width: 900px; margin: 25px auto;">
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div class="game-item" draggable="true" data-id="1" style="background: #e8f5e9; padding: 15px; border-radius: 8px; cursor: grab; text-align: center; font-weight: 500;">Auxinas</div>
+                            <div class="game-item" draggable="true" data-id="2" style="background: #e3f2fd; padding: 15px; border-radius: 8px; cursor: grab; text-align: center; font-weight: 500;">Giberelinas</div>
+                            <div class="game-item" draggable="true" data-id="3" style="background: #fff8e1; padding: 15px; border-radius: 8px; cursor: grab; text-align: center; font-weight: 500;">Ácido Abscísico</div>
+                            <div class="game-item" draggable="true" data-id="4" style="background: #ffebee; padding: 15px; border-radius: 8px; cursor: grab; text-align: center; font-weight: 500;">Etileno</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div class="game-item drop-zone" data-target="1" style="background: white; padding: 15px; border-radius: 8px; border: 2px dashed #4caf50; text-align: center; min-height: 60px; display: flex; align-items: center; justify-content: center;">Elongación celular y fototropismo</div>
+                            <div class="game-item drop-zone" data-target="2" style="background: white; padding: 15px; border-radius: 8px; border: 2px dashed #2196f3; text-align: center; min-height: 60px; display: flex; align-items: center; justify-content: center;">Germinación de semillas y elongación del tallo</div>
+                            <div class="game-item drop-zone" data-target="3" style="background: white; padding: 15px; border-radius: 8px; border: 2px dashed #ff9800; text-align: center; min-height: 60px; display: flex; align-items: center; justify-content: center;">Cierre estomático bajo estrés hídrico</div>
+                            <div class="game-item drop-zone" data-target="4" style="background: white; padding: 15px; border-radius: 8px; border: 2px dashed #f44336; text-align: center; min-height: 60px; display: flex; align-items: center; justify-content: center;">Maduración de frutos y senescencia</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-accent reset-game" style="margin-top: 20px; display: block; margin-left: auto; margin-right: auto;">
+                        <span>Reiniciar Juego</span>
+                    </button>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="section-title">⏱️ Reto Cronometrado: Nutrientes Minerales</h3>
+                    <p>Identifica estos nutrientes esenciales en menos de 25 segundos:</p>
+                    
+                    <div style="text-align: center; margin: 25px 0; font-size: 1.6rem; font-weight: 700; color: var(--accent);">
+                        Tiempo restante: <span id="timer">25</span> segundos
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; max-width: 700px; margin: 0 auto;">
+                        <div class="game-item" style="background: #e8f5e9; text-align: center; padding: 20px; border-radius: 10px;">
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;">🌿</div>
+                            <div>Nitrógeno</div>
+                        </div>
+                        <div class="game-item" style="background: #e3f2fd; text-align: center; padding: 20px; border-radius: 10px;">
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;">💧</div>
+                            <div>Fósforo</div>
+                        </div>
+                        <div class="game-item" style="background: #fff8e1; text-align: center; padding: 20px; border-radius: 10px;">
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;">🔥</div>
+                            <div>Potasio</div>
+                        </div>
+                        <div class="game-item" style="background: #f3e5f5; text-align: center; padding: 20px; border-radius: 10px;">
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;">🌱</div>
+                            <div>Hierro</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="start-timer" style="display: block; margin: 25px auto;">
+                        <span>Iniciar Reto</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Glossary Section -->
+            <div id="glossary-section" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">📖 Glosario Interactivo</h2>
+                    <p class="module-subtitle">Haz clic en cualquier término para ver su definición completa</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div class="glossary-term" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); cursor: pointer; border-left: 4px solid var(--secondary); transition: var(--transition);">
+                        <strong style="color: var(--dark); font-size: 1.1rem;">Potencial Hídrico (Ψ)</strong>
+                        <div class="glossary-definition" style="margin-top: 10px; font-size: 0.95rem; color: #555; line-height: 1.5; display: none;">
+                            Energía libre del agua en un sistema en relación con el agua pura. Determina la dirección del movimiento del agua y se expresa en megapascales (MPa). Componentes: Ψs (soluto), Ψp (presión), Ψm (matricial), Ψg (gravitacional).
+                        </div>
+                    </div>
+                    <div class="glossary-term" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); cursor: pointer; border-left: 4px solid var(--info); transition: var(--transition);">
+                        <strong style="color: var(--dark); font-size: 1.1rem;">Fotorrespiración</strong>
+                        <div class="glossary-definition" style="margin-top: 10px; font-size: 0.95rem; color: #555; line-height: 1.5; display: none;">
+                            Proceso metabólico que ocurre cuando la RuBisCO fija oxígeno en lugar de CO₂, especialmente en condiciones de alta temperatura y luz. Consume energía y libera CO₂, reduciendo la eficiencia fotosintética en plantas C3.
+                        </div>
+                    </div>
+                    <div class="glossary-term" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); cursor: pointer; border-left: 4px solid var(--warning); transition: var(--transition);">
+                        <strong style="color: var(--dark); font-size: 1.1rem;">Micorrizas</strong>
+                        <div class="glossary-definition" style="margin-top: 10px; font-size: 0.95rem; color: #555; line-height: 1.5; display: none;">
+                            Asociaciones simbióticas entre hongos y raíces vegetales. Las micorrizas arbusculares (Glomeromycota) aumentan la absorción de fósforo y agua, mientras que las ectomicorrizas forman una vaina alrededor de las raíces finas en árboles forestales.
+                        </div>
+                    </div>
+                    <div class="glossary-term" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); cursor: pointer; border-left: 4px solid var(--accent); transition: var(--transition);">
+                        <strong style="color: var(--dark); font-size: 1.1rem;">Fitocromo</strong>
+                        <div class="glossary-definition" style="margin-top: 10px; font-size: 0.95rem; color: #555; line-height: 1.5; display: none;">
+                            Fotorreceptor proteico que existe en dos formas interconvertibles: Pr (absorbe luz roja, 660 nm) y Pfr (absorbe luz roja lejana, 730 nm). Regula procesos como germinación, crecimiento y floración en respuesta al fotoperiodo.
+                        </div>
+                    </div>
+                    <div class="glossary-term" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); cursor: pointer; border-left: 4px solid var(--primary); transition: var(--transition);">
+                        <strong style="color: var(--dark); font-size: 1.1rem;">Estrés Hídrico</strong>
+                        <div class="glossary-definition" style="margin-top: 10px; font-size: 0.95rem; color: #555; line-height: 1.5; display: none;">
+                            Condición adversa causada por déficit o exceso de agua en el suelo. Provoca cierre estomático, reducción fotosintética y acumulación de osmolitos como prolina y azúcares compatibles para mantener la turgencia celular.
+                        </div>
+                    </div>
+                    <div class="glossary-term" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); cursor: pointer; border-left: 4px solid var(--secondary); transition: var(--transition);">
+                        <strong style="color: var(--dark); font-size: 1.1rem;">Ciclo de Calvin</strong>
+                        <div class="glossary-definition" style="margin-top: 10px; font-size: 0.95rem; color: #555; line-height: 1.5; display: none;">
+                            Conjunto de reacciones bioquímicas que ocurren en el estroma del cloroplasto, donde el CO₂ se fija a ribulosa-1,5-bisfosfato (RuBP) mediante RuBisCO para producir azúcares usando ATP y NADPH de las reacciones luminosas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Section -->
+            <div id="timeline-section" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">⏱️ Línea de Tiempo: Hitos en Fisiología Vegetal</h2>
+                    <p class="module-subtitle">Descubre los descubrimientos clave que han definido esta ciencia</p>
+                </div>
+                
+                <div style="position: relative; max-width: 900px; margin: 40px auto;">
+                    <div style="position: absolute; width: 4px; background-color: var(--secondary); top: 0; bottom: 0; left: 50%; margin-left: -2px; border-radius: 2px;"></div>
+                    
+                    <div style="padding: 20px 40px; position: relative; width: 50%; box-sizing: border-box; margin-bottom: 30px;">
+                        <div style="padding: 25px; background: white; border-radius: var(--border-radius); box-shadow: var(--card-shadow); position: relative; transition: transform 0.3s;">
+                            <div style="position: absolute; width: 20px; height: 20px; background: white; border: 4px solid var(--secondary); border-radius: 50%; top: 25px; right: -54px; z-index: 1;"></div>
+                            <div style="font-weight: 700; color: var(--accent); margin-bottom: 10px; font-size: 1.1rem;">1770s</div>
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">Descubrimiento de la Fotosíntesis</h3>
+                            <p>Joseph Priestley y Jan Ingenhousz demuestran que las plantas producen oxígeno y necesitan luz para este proceso, sentando las bases de la fisiología vegetal moderna.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px 40px; position: relative; width: 50%; box-sizing: border-box; margin-bottom: 30px; left: 50%;">
+                        <div style="padding: 25px; background: white; border-radius: var(--border-radius); box-shadow: var(--card-shadow); position: relative; transition: transform 0.3s;">
+                            <div style="position: absolute; width: 20px; height: 20px; background: white; border: 4px solid var(--secondary); border-radius: 50%; top: 25px; left: -54px; z-index: 1;"></div>
+                            <div style="font-weight: 700; color: var(--accent); margin-bottom: 10px; font-size: 1.1rem;">1880</div>
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">Primeras Fitohormonas</h3>
+                            <p>Charles Darwin observa la fototropía en plantas, sentando las bases para el descubrimiento de las auxinas por Went en 1926.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px 40px; position: relative; width: 50%; box-sizing: border-box; margin-bottom: 30px;">
+                        <div style="padding: 25px; background: white; border-radius: var(--border-radius); box-shadow: var(--card-shadow); position: relative; transition: transform 0.3s;">
+                            <div style="position: absolute; width: 20px; height: 20px; background: white; border: 4px solid var(--secondary); border-radius: 50%; top: 25px; right: -54px; z-index: 1;"></div>
+                            <div style="font-weight: 700; color: var(--accent); margin-bottom: 10px; font-size: 1.1rem;">1930s-1950s</div>
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">Aislamiento de Hormonas</h3>
+                            <p>Se aíslan y caracterizan las primeras fitohormonas: auxinas (Went), giberelinas (Kurosawa), citoquininas (Miller), ácido abscísico (Addicott) y etileno (Gane).</p>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px 40px; position: relative; width: 50%; box-sizing: border-box; margin-bottom: 30px; left: 50%;">
+                        <div style="padding: 25px; background: white; border-radius: var(--border-radius); box-shadow: var(--card-shadow); position: relative; transition: transform 0.3s;">
+                            <div style="position: absolute; width: 20px; height: 20px; background: white; border: 4px solid var(--secondary); border-radius: 50%; top: 25px; left: -54px; z-index: 1;"></div>
+                            <div style="font-weight: 700; color: var(--accent); margin-bottom: 10px; font-size: 1.1rem;">1960s</div>
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">Mecanismos Fotosintéticos</h3>
+                            <p>Hatch y Slack descubren la vía C4 de fijación de carbono. Se establece el modelo Z de transporte de electrones en fotosíntesis.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px 40px; position: relative; width: 50%; box-sizing: border-box; margin-bottom: 30px;">
+                        <div style="padding: 25px; background: white; border-radius: var(--border-radius); box-shadow: var(--card-shadow); position: relative; transition: transform 0.3s;">
+                            <div style="position: absolute; width: 20px; height: 20px; background: white; border: 4px solid var(--secondary); border-radius: 50%; top: 25px; right: -54px; z-index: 1;"></div>
+                            <div style="font-weight: 700; color: var(--accent); margin-bottom: 10px; font-size: 1.1rem;">1990s-Actualidad</div>
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">Biología Molecular Vegetal</h3>
+                            <p>Avances en genómica, proteómica y metabolómica permiten comprender los mecanismos moleculares de la fisiología vegetal. Descubrimiento de nuevas hormonas (brasinoesteroides, jasmonatos) y vías de señalización.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Simulator Section -->
+            <div id="simulator-section" class="module-content" style="display:none;">
+                <div class="module-header">
+                    <h2 class="module-title">🔬 Simulador de Crecimiento Vegetal</h2>
+                    <p class="module-subtitle">Ajusta los factores ambientales y observa cómo afectan el crecimiento de una planta virtual</p>
+                </div>
+                
+                <div style="background: white; border-radius: var(--border-radius); box-shadow: var(--card-shadow); padding: 30px; max-width: 800px; margin: 30px auto;">
+                    <h3 style="text-align: center; font-size: 1.8rem; color: var(--primary); margin-bottom: 25px;">Factores de Crecimiento</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark);">💧 Disponibilidad de Agua</label>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <input type="range" min="0" max="100" value="70" class="slider" id="water-slider" style="flex: 1; height: 10px; -webkit-appearance: none; background: #e0e0e0; border-radius: 5px; outline: none;">
+                                <span style="min-width: 45px; text-align: center; font-weight: 700; color: var(--primary);" id="water-value">70%</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark);">☀️ Intensidad Lumínica</label>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <input type="range" min="0" max="100" value="80" class="slider" id="light-slider" style="flex: 1; height: 10px; -webkit-appearance: none; background: #e0e0e0; border-radius: 5px; outline: none;">
+                                <span style="min-width: 45px; text-align: center; font-weight: 700; color: var(--primary);" id="light-value">80%</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark);">🌡️ Temperatura</label>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <input type="range" min="0" max="100" value="65" class="slider" id="temp-slider" style="flex: 1; height: 10px; -webkit-appearance: none; background: #e0e0e0; border-radius: 5px; outline: none;">
+                                <span style="min-width: 45px; text-align: center; font-weight: 700; color: var(--primary);" id="temp-value">65%</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark);">🌱 Nutrientes Minerales</label>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <input type="range" min="0" max="100" value="60" class="slider" id="nutrients-slider" style="flex: 1; height: 10px; -webkit-appearance: none; background: #e0e0e0; border-radius: 5px; outline: none;">
+                                <span style="min-width: 45px; text-align: center; font-weight: 700; color: var(--primary);" id="nutrients-value">60%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-accent" id="simulate-btn" style="display: block; margin: 25px auto; padding: 14px 40px; font-size: 1.2rem;">
+                        <span>Simular Crecimiento</span>
+                    </button>
+                    
+                    <div style="text-align: center; padding: 25px; border-radius: var(--border-radius); margin-top: 20px; font-size: 1.3rem; font-weight: 600; min-height: 80px; display: flex; align-items: center; justify-content: center; background: #f5f5f5;" id="simulation-result">
+                        Ajusta los parámetros y haz clic en "Simular Crecimiento"
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 25px; font-size: 5rem; transition: transform 0.5s ease;" id="plant-display">🌱</div>
+                    
+                    <div style="margin-top: 25px; padding: 15px; background: #e8f5e9; border-radius: 10px; border-left: 4px solid var(--success);">
+                        <strong>💡 Consejo:</strong> Para un crecimiento óptimo, mantén el agua entre 60-80%, luz entre 70-90%, temperatura entre 60-75% y nutrientes entre 50-70%.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation handling
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const moduleContents = document.querySelectorAll('.module-content');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected content
+                    const module = this.getAttribute('data-module');
+                    const section = this.getAttribute('data-section');
+                    
+                    moduleContents.forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    
+                    if (module) {
+                        document.getElementById(`module-${module}`).style.display = 'block';
+                    } else if (section) {
+                        document.getElementById(`${section}-section`).style.display = 'block';
+                    }
+                });
+            });
+            
+            // Glossary functionality
+            const glossaryTerms = document.querySelectorAll('.glossary-term');
+            glossaryTerms.forEach(term => {
+                term.addEventListener('click', function() {
+                    const definition = this.querySelector('.glossary-definition');
+                    definition.style.display = definition.style.display === 'block' ? 'none' : 'block';
+                });
+            });
+            
+            // Test functionality
+            const checkButtons = document.querySelectorAll('.check-answers');
+            checkButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const testContainer = this.closest('.test-container');
+                    const questions = testContainer.querySelectorAll('.question');
+                    let correctCount = 0;
+                    
+                    questions.forEach(question => {
+                        const selectedOption = question.querySelector('.option.selected');
+                        const feedback = question.querySelector('.feedback');
+                        
+                        if (selectedOption) {
+                            const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+                            
+                            // Reset classes
+                            question.querySelectorAll('.option').forEach(opt => {
+                                opt.classList.remove('correct', 'incorrect');
+                            });
+                            
+                            if (isCorrect) {
+                                selectedOption.classList.add('correct');
+                                feedback.textContent = '¡Correcto!';
+                                feedback.className = 'feedback show correct';
+                                correctCount++;
+                            } else {
+                                selectedOption.classList.add('incorrect');
+                                const correctOption = question.querySelector('.option[data-correct="true"]');
+                                correctOption.classList.add('correct');
+                                feedback.textContent = 'Incorrecto. La respuesta correcta es: ' + correctOption.textContent.trim();
+                                feedback.className = 'feedback show incorrect';
+                            }
+                        } else {
+                            const feedback = question.querySelector('.feedback');
+                            feedback.textContent = 'Debes seleccionar una respuesta';
+                            feedback.className = 'feedback show incorrect';
+                        }
+                    });
+                    
+                    // Show result
+                    const resultDiv = testContainer.querySelector('.test-result');
+                    const percentage = Math.round((correctCount / questions.length) * 100);
+                    resultDiv.textContent = `Resultado: ${correctCount}/${questions.length} correctas (${percentage}%)`;
+                    
+                    // Update progress if all answers are correct
+                    if (percentage === 100) {
+                        const moduleId = this.closest('.module-content').id;
+                        const moduleNumber = moduleId.replace('module-', '');
+                        
+                        // Update progress based on module
+                        let points = 0;
+                        if (moduleNumber === '1') points = 16;
+                        else if (moduleNumber === '2') points = 16;
+                        else if (moduleNumber === '3') points = 17;
+                        else if (moduleNumber === '4') points = 17;
+                        else if (moduleNumber === '5') points = 17;
+                        else if (moduleNumber === '6') points = 17;
+                        
+                        updateProgress(points);
+                        
+                        // Unlock badges based on module
+                        if (moduleNumber === '1') unlockBadge(0);
+                        if (moduleNumber === '3') unlockBadge(1);
+                        if (moduleNumber === '6') unlockBadge(3);
+                    }
+                });
+            });
+            
+            // Option selection
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const question = this.closest('.question');
+                    question.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Hide feedback when selecting
+                    const feedback = this.closest('.question').querySelector('.feedback');
+                    feedback.className = 'feedback';
+                });
+            });
+            
+            // Drag and drop game
+            const gameItems = document.querySelectorAll('.game-item[draggable="true"]');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            gameItems.forEach(item => {
+                item.addEventListener('dragstart', dragStart);
+                item.addEventListener('dragend', dragEnd);
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', dragOver);
+                zone.addEventListener('dragenter', dragEnter);
+                zone.addEventListener('dragleave', dragLeave);
+                zone.addEventListener('drop', drop);
+            });
+            
+            function dragStart() {
+                this.classList.add('dragging');
+                setTimeout(() => this.style.opacity = '0.5', 0);
+            }
+            
+            function dragEnd() {
+                this.classList.remove('dragging');
+                this.style.opacity = '1';
+            }
+            
+            function dragOver(e) {
+                e.preventDefault();
+            }
+            
+            function dragEnter(e) {
+                e.preventDefault();
+                this.style.backgroundColor = '#f5f5f5';
+                this.style.transform = 'scale(1.03)';
+            }
+            
+            function dragLeave() {
+                this.style.backgroundColor = 'white';
+                this.style.transform = 'scale(1)';
+            }
+            
+            function drop() {
+                this.style.backgroundColor = 'white';
+                this.style.transform = 'scale(1)';
+                const draggingItem = document.querySelector('.dragging');
+                const itemId = draggingItem.getAttribute('data-id');
+                const targetId = this.getAttribute('data-target');
+                
+                if (itemId === targetId) {
+                    this.textContent = draggingItem.textContent;
+                    this.style.backgroundColor = '#e8f5e9';
+                    this.style.borderColor = 'var(--success)';
+                    this.style.fontWeight = '600';
+                    draggingItem.style.display = 'none';
+                    
+                    // Check if all are correct
+                    const allCorrect = document.querySelectorAll('.drop-zone:not(:empty)').length === 4;
+                    if (allCorrect) {
+                        updateProgress(10);
+                        unlockBadge(2);
+                    }
+                } else {
+                    this.style.backgroundColor = '#ffebee';
+                    setTimeout(() => {
+                        this.style.backgroundColor = 'white';
+                    }, 800);
+                }
+            }
+            
+            // Reset game button
+            document.querySelector('.reset-game').addEventListener('click', function() {
+                gameItems.forEach(item => {
+                    item.style.display = 'block';
+                    item.style.opacity = '1';
+                });
+                dropZones.forEach(zone => {
+                    zone.textContent = zone.getAttribute('data-target') === '1' ? 'Elongación celular y fototropismo' : 
+                                      zone.getAttribute('data-target') === '2' ? 'Germinación de semillas y elongación del tallo' :
+                                      zone.getAttribute('data-target') === '3' ? 'Cierre estomático bajo estrés hídrico' : 'Maduración de frutos y senescencia';
+                    zone.style.backgroundColor = 'white';
+                    zone.style.borderColor = zone.getAttribute('data-target') === '1' ? '#4caf50' : 
+                                            zone.getAttribute('data-target') === '2' ? '#2196f3' :
+                                            zone.getAttribute('data-target') === '3' ? '#ff9800' : '#f44336';
+                    zone.style.fontWeight = 'normal';
+                });
+            });
+            
+            // Timer game
+            let timer;
+            let timeLeft = 25;
+            const timerDisplay = document.getElementById('timer');
+            const startTimerBtn = document.getElementById('start-timer');
+            
+            startTimerBtn.addEventListener('click', function() {
+                timeLeft = 25;
+                timerDisplay.textContent = timeLeft;
+                this.disabled = true;
+                
+                timer = setInterval(() => {
+                    timeLeft--;
+                    timerDisplay.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        startTimerBtn.disabled = false;
+                        updateProgress(8);
+                    }
+                }, 1000);
+            });
+            
+            // Simulator functionality
+            const sliders = document.querySelectorAll('.slider');
+            const sliderValues = document.querySelectorAll('.slider-value, #water-value, #light-value, #temp-value, #nutrients-value');
+            
+            sliders.forEach((slider, index) => {
+                slider.addEventListener('input', function() {
+                    if (index === 0) document.getElementById('water-value').textContent = this.value + '%';
+                    else if (index === 1) document.getElementById('light-value').textContent = this.value + '%';
+                    else if (index === 2) document.getElementById('temp-value').textContent = this.value + '%';
+                    else if (index === 3) document.getElementById('nutrients-value').textContent = this.value + '%';
+                });
+            });
+            
+            document.getElementById('simulate-btn').addEventListener('click', function() {
+                const water = parseInt(document.getElementById('water-slider').value);
+                const light = parseInt(document.getElementById('light-slider').value);
+                const temp = parseInt(document.getElementById('temp-slider').value);
+                const nutrients = parseInt(document.getElementById('nutrients-slider').value);
+                
+                const average = (water + light + temp + nutrients) / 4;
+                const resultDiv = document.getElementById('simulation-result');
+                const plantDiv = document.getElementById('plant-display');
+                
+                if (average >= 75) {
+                    resultDiv.style.background = 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)';
+                    resultDiv.style.color = 'var(--success)';
+                    resultDiv.textContent = '¡Excelente crecimiento! Condiciones óptimas para la planta.';
+                    plantDiv.textContent = '🌳';
+                    plantDiv.style.fontSize = '6rem';
+                    plantDiv.style.transform = 'scale(1.1)';
+                } else if (average >= 50) {
+                    resultDiv.style.background = 'linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%)';
+                    resultDiv.style.color = 'var(--warning)';
+                    resultDiv.textContent = 'Crecimiento moderado. Algunos factores necesitan ajuste.';
+                    plantDiv.textContent = '🌿';
+                    plantDiv.style.fontSize = '5rem';
+                    plantDiv.style.transform = 'scale(1)';
+                } else {
+                    resultDiv.style.background = 'linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%)';
+                    resultDiv.style.color = 'var(--error)';
+                    resultDiv.textContent = 'Crecimiento deficiente. La planta muestra signos de estrés.';
+                    plantDiv.textContent = '🌱';
+                    plantDiv.style.fontSize = '4rem';
+                    plantDiv.style.transform = 'scale(0.9)';
+                }
+                
+                updateProgress(5);
+            });
+            
+            // Progress and badges system
+            function updateProgress(points) {
+                const progressBar = document.querySelector('.progress-fill');
+                const percentDisplay = document.querySelector('.progress-percent');
+                let currentProgress = parseInt(progressBar.getAttribute('data-percent')) || 0;
+                let newProgress = Math.min(100, currentProgress + points);
+                
+                progressBar.style.width = newProgress + '%';
+                progressBar.textContent = newProgress + '%';
+                progressBar.setAttribute('data-percent', newProgress);
+                percentDisplay.textContent = newProgress + '%';
+                
+                // Save progress to localStorage
+                localStorage.setItem('plantPhysiologyProgress', newProgress);
+                
+                // Unlock final badge if progress is 100%
+                if (newProgress >= 100) {
+                    unlockBadge(3);
+                }
+            }
+            
+            function unlockBadge(index) {
+                const badges = document.querySelectorAll('.badge');
+                if (!badges[index].classList.contains('unlocked')) {
+                    badges[index].classList.add('unlocked');
+                    
+                    // Save unlocked badge to localStorage
+                    let unlockedBadges = JSON.parse(localStorage.getItem('unlockedBadges')) || [];
+                    if (!unlockedBadges.includes(index)) {
+                        unlockedBadges.push(index);
+                        localStorage.setItem('unlockedBadges', JSON.stringify(unlockedBadges));
+                    }
+                    
+                    // Show notification
+                    showNotification(`¡Logro desbloqueado: ${badges[index].querySelector('.badge-title').textContent}!`);
+                }
+            }
+            
+            function showNotification(message) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.innerHTML = `
+                    <div style="
+                        position: fixed;
+                        bottom: 20px;
+                        right: 20px;
+                        background: white;
+                        color: var(--dark);
+                        padding: 15px 25px;
+                        border-radius: 50px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                        z-index: 1000;
+                        font-weight: 600;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        animation: slideIn 0.3s, fadeOut 0.5s 2.5s forwards;
+                    ">
+                        <span>🏆</span>
+                        <span>${message}</span>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            // Add CSS animation keyframes
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; transform: translateX(100%); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Load saved progress and badges
+            function loadSavedData() {
+                // Load progress
+                const savedProgress = localStorage.getItem('plantPhysiologyProgress');
+                if (savedProgress) {
+                    const progressBar = document.querySelector('.progress-fill');
+                    const percentDisplay = document.querySelector('.progress-percent');
+                    progressBar.style.width = savedProgress + '%';
+                    progressBar.textContent = savedProgress + '%';
+                    progressBar.setAttribute('data-percent', savedProgress);
+                    percentDisplay.textContent = savedProgress + '%';
+                }
+                
+                // Load unlocked badges
+                const unlockedBadges = JSON.parse(localStorage.getItem('unlockedBadges')) || [];
+                unlockedBadges.forEach(index => {
+                    document.querySelectorAll('.badge')[index].classList.add('unlocked');
+                });
+            }
+            
+            // Initialize
+            loadSavedData();
+        });
+    </script>
+</body>
+</html>
+
